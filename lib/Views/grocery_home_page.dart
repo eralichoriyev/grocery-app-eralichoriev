@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:grocery_app/Utils/contants.dart';
+import 'package:grocery_app/Views/ai_chat_screen.dart';
 import 'package:grocery_app/Views/item_details_screen.dart';
 import 'package:grocery_app/Views/see_all_product.dart';
 import 'package:grocery_app/Widgets/grocery_items.dart';
@@ -82,7 +83,7 @@ class _GroceryHomePageState extends State<GroceryHomePage> {
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 15),
               child: Row(
                 children: [
@@ -106,11 +107,18 @@ class _GroceryHomePageState extends State<GroceryHomePage> {
                     ),
                   ),
                   Spacer(),
-
-
+                  IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => AIChatScreen(),
+                        ),
+                      );
+                    },
+                    icon: Icon(Icons.smart_toy_outlined, size: 32, color: primaryColor,),
+                  ),
                   CartIcon(),
-
-
                 ],
               ),
             ),
